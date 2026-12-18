@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Request could not be verified{% endblock %}
+{% block content %}
+<div class="status-box">
+  <h1>Request could not be verified</h1>
+  <p>Your session may have expired. Please go back, refresh the page and try again.</p>
+  <p><a class="btn" href="{{ url_for('main.home') }}">Back to the shop</a></p>
+</div>
+{% endblock %}

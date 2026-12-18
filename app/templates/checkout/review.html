@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+{% if test_mode %}
+  <p class="notice">Stripe is in <strong>test mode</strong>. No real money will be charged. Use Stripe's test card numbers.</p>
+{% endif %}
+<div class="cart-layout">
+  <section class="panel">
+    <h2>Review your order</h2>
+    <ul class="review-list">
+      {% for line in lines %}
+        <li><span>{{ line.product.name }} <span class="muted">&times; {{ line.quantity }}</span></span><span>{{ line.line_total_minor|money(line.product.currency) }}</span></li>
+      {% endfor %}
+    </ul>
+    <p class="muted small">Prices and stock are checked again on the server when you continue.</p>
+  </section>
+  <aside class="summary">
+    <h2>Payment</h2>
+    <dl class="totals"><div class="total-row"><dt>Total</dt><dd>{{ subtotal|money }}</dd></div></dl>
+    {% if stripe_ready %}
+      <form method="post" action="{{ url_for('checkout.create_session') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-block" type="submit">Pay securely with Stripe</button>
+      </form>
+      <p class="muted small">You will be redirected to Stripe's secure page. Card details never reach this site.</p>
+    {% else %}
+      <p class="notice">Payments are not set up yet. The site owner needs to add Stripe keys (see the README).</p>
+      <button class="btn btn-block" type="button" disabled>Pay with Stripe</button>
+    {% endif %}
+    <a class="btn btn-ghost btn-block" href="{{ url_for('cart.view') }}">Back to cart</a>
+  </aside>
+</div>
+{% endblock %}

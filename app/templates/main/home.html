@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Everyday goods, made well{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">New season</p>
+  <h1>Everyday goods, made well.</h1>
+  <p class="lead">A small, considered collection for your desk, home and wardrobe.</p>
+  <a class="btn" href="{{ url_for('products.catalogue') }}">Shop the collection</a>
+</section>
+
+<section aria-labelledby="cats-h">
+  <h2 id="cats-h" class="section-title">Shop by category</h2>
+  <ul class="category-grid">
+    {% for c in categories %}
+      <li><a class="category-tile" href="{{ url_for('products.catalogue', category=c.slug) }}">{{ c.name }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section aria-labelledby="feat-h">
+  <div class="section-head">
+    <h2 id="feat-h" class="section-title">Featured</h2>
+    <a href="{{ url_for('products.catalogue') }}">View all</a>
+  </div>
+  {% if featured %}
+    <div class="grid">{% for product in featured %}{% include "partials/product_card.html" %}{% endfor %}</div>
+  {% else %}
+    <p class="empty">No featured products yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

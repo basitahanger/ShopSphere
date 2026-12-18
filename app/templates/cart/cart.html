@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Your cart{% endblock %}
+{% block content %}
+<h1>Your cart</h1>
+{% if lines %}
+<div class="cart-layout">
+  <ul class="cart-list">
+    {% for line in lines %}
+    <li class="cart-line">
+      <img class="product-img cart-thumb" src="{{ url_for('static', filename=line.product.image_path) }}" alt="{{ line.product.name }}" width="96" height="96">
+      <div class="cart-info">
+        <a class="cart-name" href="{{ url_for('products.detail', slug=line.product.slug) }}">{{ line.product.name }}</a>
+        <p class="muted">{{ line.product.price_minor|money(line.product.currency) }} each</p>
+        {% if line.stock_problem %}<p class="stock out">{{ line.stock_problem }}. Please adjust the quantity.</p>{% endif %}
+        <div class="cart-actions">
+          <form method="post" action="{{ url_for('cart.update') }}" class="qty-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="product_id" value="{{ line.product.id }}">
+            <label class="visually-hidden" for="qty-{{ line.product.id }}">Quantity for {{ line.product.name }}</label>
+            <input id="qty-{{ line.product.id }}" class="qty-input" type="number" name="quantity" value="{{ line.quantity }}" min="0" max="{{ config.MAX_QTY_PER_LINE }}" required>
+            <button class="btn btn-ghost btn-small" type="submit">Update</button>
+          </form>
+          <form method="post" action="{{ url_for('cart.remove') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="product_id" value="{{ line.product.id }}">
+            <button class="link-button" type="submit">Remove</button>
+          </form>
+        </div>
+      </div>
+      <p class="price line-total">{{ line.line_total_minor|money(line.product.currency) }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <aside class="summary" aria-label="Order summary">
+    <h2>Summary</h2>
+    <dl class="totals">
+      <div><dt>Subtotal</dt><dd>{{ subtotal|money }}</dd></div>
+      <div><dt>Shipping &amp; tax</dt><dd>Not charged</dd></div>
+      <div class="total-row"><dt>Total</dt><dd>{{ subtotal|money }}</dd></div>
+    </dl>
+    {% if has_problem %}
+      <p class="muted">Fix the stock issues above to continue.</p>
+    {% elif current_user.is_authenticated %}
+      <a class="btn btn-block" href="{{ url_for('checkout.review') }}">Proceed to checkout</a>
+    {% else %}
+      <a class="btn btn-block" href="{{ url_for('auth.login', next=url_for('checkout.review')) }}">Log in to check out</a>
+      <p class="muted small">Your cart is saved when you log in or register.</p>
+    {% endif %}
+    <a class="btn btn-ghost btn-block" href="{{ url_for('products.catalogue') }}">Continue shopping</a>
+  </aside>
+</div>
+{% else %}
+<div class="empty">
+  <p>Your cart is empty.</p>
+  <a class="btn" href="{{ url_for('products.catalogue') }}">Continue shopping</a>
+</div>
+{% endif %}
+{% endblock %}

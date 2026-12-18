@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Page not found{% endblock %}
+{% block content %}
+<div class="status-box">
+  <h1>Page not found</h1>
+  <p>We could not find the page you were looking for.</p>
+  <p><a class="btn" href="{{ url_for('main.home') }}">Back to the shop</a></p>
+</div>
+{% endblock %}

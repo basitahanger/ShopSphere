@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Order received{% endblock %}
+{% block head %}
+  {% if order.payment_status == 'pending' and attempt < 6 %}
+    <meta http-equiv="refresh" content="5;url={{ url_for('checkout.success', order=order.order_number, n=attempt + 1) }}">
+  {% endif %}
+{% endblock %}
+{% block content %}
+<div class="status-box">
+  {% if order.is_paid %}
+    <h1>Payment confirmed</h1>
+    <p>Thank you! We have confirmed payment for order <strong>{{ order.order_number }}</strong>.</p>
+  {% elif order.payment_status == 'pending' %}
+    <h1>Waiting for payment confirmation</h1>
+    <p>Your order reference is <strong>{{ order.order_number }}</strong>. Stripe confirms payments to us in the background, which can take a moment. This page refreshes a few times by itself.</p>
+    {% if not webhook_ready %}
+      <p class="notice">The site owner has not configured the Stripe webhook secret, so payments cannot be confirmed yet (see the README).</p>
+    {% elif attempt >= 6 %}
+      <p class="muted">Still waiting. Check your order history in a few minutes.</p>
+    {% endif %}
+  {% else %}
+    <h1>Payment not completed</h1>
+    <p>Order <strong>{{ order.order_number }}</strong> is marked <strong>{{ order.payment_status }}</strong>.</p>
+  {% endif %}
+  <p><a class="btn" href="{{ url_for('account.order_detail', order_number=order.order_number) }}">View order</a>
+     <a class="btn btn-ghost" href="{{ url_for('products.catalogue') }}">Keep shopping</a></p>
+</div>
+{% endblock %}

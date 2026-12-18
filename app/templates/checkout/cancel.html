@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Checkout cancelled{% endblock %}
+{% block content %}
+<div class="status-box">
+  <h1>Checkout cancelled</h1>
+  <p>No payment was taken. Your cart is still saved, so you can try again whenever you like.</p>
+  <p><a class="btn" href="{{ url_for('cart.view') }}">Return to cart</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block description %}{{ product.short_description }}{% endblock %}
+{% block content %}
+<p class="breadcrumb"><a href="{{ url_for('products.catalogue') }}">Shop</a> / <a href="{{ url_for('products.catalogue', category=product.category.slug) }}">{{ product.category.name }}</a></p>
+<div class="detail">
+  <div class="detail-image">
+    <img class="product-img" src="{{ url_for('static', filename=product.image_path) }}" alt="{{ product.name }}" width="400" height="400">
+  </div>
+  <div class="detail-info">
+    <p class="eyebrow">{{ product.category.name }}</p>
+    <h1>{{ product.name }}</h1>
+    <p class="price price-large">{{ product.price_minor|money(product.currency) }}</p>
+    <p>{{ product.description }}</p>
+    {% if product.in_stock %}
+      <p class="stock ok">{% if product.stock_quantity <= 5 %}Only {{ product.stock_quantity }} left{% else %}In stock{% endif %}</p>
+      <form method="post" action="{{ url_for('cart.add') }}" class="add-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="product_id" value="{{ product.id }}">
+        <input type="hidden" name="next" value="{{ url_for('products.detail', slug=product.slug) }}">
+        <label for="quantity">Quantity</label>
+        <input id="quantity" class="qty-input" type="number" name="quantity" value="1" min="1" max="{{ max_qty }}" required>
+        <button class="btn" type="submit">Add to cart</button>
+      </form>
+    {% else %}
+      <p class="stock out">Currently out of stock</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

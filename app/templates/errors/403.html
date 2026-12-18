@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Access denied{% endblock %}
+{% block content %}
+<div class="status-box">
+  <h1>Access denied</h1>
+  <p>You do not have permission to view this page.</p>
+  <p><a class="btn" href="{{ url_for('main.home') }}">Back to the shop</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+<article class="card">
+  <a class="card-image" href="{{ url_for('products.detail', slug=product.slug) }}">
+    <img class="product-img" src="{{ url_for('static', filename=product.image_path) }}" alt="{{ product.name }}" loading="lazy" width="400" height="400">
+  </a>
+  <div class="card-body">
+    <p class="eyebrow">{{ product.category.name }}</p>
+    <h3 class="card-title"><a href="{{ url_for('products.detail', slug=product.slug) }}">{{ product.name }}</a></h3>
+    <p class="muted card-text">{{ product.short_description }}</p>
+    <div class="card-foot">
+      <span class="price">{{ product.price_minor|money(product.currency) }}</span>
+      {% if product.in_stock %}
+        <form method="post" action="{{ url_for('cart.add') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="product_id" value="{{ product.id }}">
+          <input type="hidden" name="quantity" value="1">
+          <input type="hidden" name="next" value="{{ request.full_path }}">
+          <button class="btn btn-small" type="submit" aria-label="Add {{ product.name }} to cart">Add to cart</button>
+        </form>
+      {% else %}
+        <span class="badge">Out of stock</span>
+      {% endif %}
+    </div>
+  </div>
+</article>

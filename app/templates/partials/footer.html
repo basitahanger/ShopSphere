@@ -1,0 +1,8 @@
+<footer class="site-footer">
+  <div class="container footer-row">
+    <p class="muted">&copy; ShopSphere. A student project built with Flask.</p>
+    {% if stripe_test_mode %}
+      <p class="muted">Payments run in Stripe <strong>test mode</strong>: no real money is charged.</p>
+    {% endif %}
+  </div>
+</footer>

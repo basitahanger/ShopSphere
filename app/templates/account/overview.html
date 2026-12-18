@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}My account{% endblock %}
+{% block content %}
+<h1>My account</h1>
+<section class="panel">
+  <h2>Details</h2>
+  <dl class="details">
+    <div><dt>Name</dt><dd>{{ current_user.name }}</dd></div>
+    <div><dt>Email</dt><dd>{{ current_user.email }}</dd></div>
+    <div><dt>Member since</dt><dd>{{ current_user.created_at.strftime('%d %b %Y') }}</dd></div>
+  </dl>
+</section>
+<section>
+  <h2>Order history</h2>
+  {% if orders %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Order</th><th>Date</th><th>Payment</th><th>Total</th><th></th></tr></thead>
+      <tbody>
+      {% for o in orders %}
+        <tr>
+          <td>{{ o.order_number }}</td>
+          <td>{{ o.created_at.strftime('%d %b %Y') }}</td>
+          <td>{% include "partials/payment_badge.html" %}</td>
+          <td>{{ o.total_minor|money(o.currency) }}</td>
+          <td><a href="{{ url_for('account.order_detail', order_number=o.order_number) }}">View</a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty"><p>You have not placed any orders yet.</p><a class="btn" href="{{ url_for('products.catalogue') }}">Start shopping</a></div>
+  {% endif %}
+</section>
+{% endblock %}

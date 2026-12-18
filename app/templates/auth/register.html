@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "partials/field.html" import field %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<div class="auth-box">
+  <h1>Create your account</h1>
+  <form method="post" action="{{ url_for('auth.register', next=request.args.get('next')) }}" novalidate>
+    {{ form.hidden_tag() }}
+    {{ field(form.name, 'name') }}
+    {{ field(form.email, 'email') }}
+    {{ field(form.password, 'new-password') }}
+    <p class="muted small">At least 8 characters, with a letter and a number.</p>
+    {{ field(form.confirm_password, 'new-password') }}
+    <button class="btn btn-block" type="submit">Create account</button>
+  </form>
+  <p class="muted">Already registered? <a href="{{ url_for('auth.login', next=request.args.get('next')) }}">Log in</a></p>
+</div>
+{% endblock %}

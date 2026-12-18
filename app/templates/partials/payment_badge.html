@@ -1,0 +1,6 @@
+{% if o.payment_status == 'paid' %}<span class="badge badge-ok">Paid</span>
+{% elif o.payment_status == 'pending' %}<span class="badge">Awaiting payment</span>
+{% elif o.payment_status == 'failed' %}<span class="badge badge-bad">Payment failed</span>
+{% elif o.payment_status == 'expired' %}<span class="badge">Expired</span>
+{% elif o.payment_status == 'refunded' %}<span class="badge">Refunded</span>
+{% else %}<span class="badge">{{ o.payment_status }}</span>{% endif %}
